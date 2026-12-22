@@ -1,0 +1,7 @@
+.env*
+*.rtf
+.venv/
+__pycache__/
+outputs/
+python/assets/
+.DS_Store

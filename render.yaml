@@ -1,0 +1,9 @@
+# Python 版：在 Render 選 New → Blueprint，指向這個 repo 即可部署
+services:
+  - type: web
+    name: prism-proposal-helper
+    runtime: python
+    plan: free
+    rootDir: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
