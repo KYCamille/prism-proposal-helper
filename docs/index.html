@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PRISM 稜鏡｜提案識別小幫手</title>
+<meta name="description" content="把一段訊息，折射成一整套提案：洞察、提案、識別、簡報">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 30 28H2z' fill='%237C5CFF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg width="54" height="48" viewBox="0 0 54 48" aria-hidden="true"><defs><linearGradient id="g"><stop offset="0" stop-color="#3D7BFF"/><stop offset=".5" stop-color="#7C5CFF"/><stop offset="1" stop-color="#F042C8"/></linearGradient></defs><path d="M0 34 20 26" stroke="#fff" stroke-width="1.6"/><path d="M27 4 46 40H8z" fill="#17153B" stroke="url(#g)" stroke-width="2.4"/><path d="M34 24 54 12" stroke="#22D3EE" stroke-width="2"/><path d="M35 27 54 24" stroke="#7C5CFF" stroke-width="2"/><path d="M35 30 54 36" stroke="#F042C8" stroke-width="2"/></svg>
+    <h1>PRISM 稜鏡</h1>
+  </div>
+  <p>提案識別小幫手｜把一段訊息，折射成一整套提案</p>
+</header>
+
+<details id="keybox" class="card" open>
+  <summary>Gemini API 金鑰 <span id="keystate">尚未填入</span></summary>
+  <label for="key">貼上你自己的金鑰</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false">
+  <label class="check"><input id="remember" type="checkbox"> 記在這台裝置的瀏覽器（共用電腦請勿勾選）</label>
+  <p class="hint">到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> 取得。金鑰只從你的瀏覽器直接傳給 Google，本網站沒有伺服器。使用費計入你自己的帳號。</p>
+</details>
+
+<nav role="tablist" aria-label="四個階段">
+  <button role="tab" id="t1" aria-controls="p1" aria-selected="true">① 洞察</button>
+  <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">② 提案</button>
+  <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">③ 識別</button>
+  <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">④ 簡報</button>
+</nav>
+<p id="status" role="status" aria-live="polite" hidden></p>
+
+<section role="tabpanel" id="p1" aria-labelledby="t1" class="grid">
+  <div class="card">
+    <label for="msg">貼上訊息／公告／需求</label>
+    <textarea id="msg" rows="11" placeholder="把想看懂的訊息貼在這裡"></textarea>
+    <button type="button" class="link" id="sample">填入虛構範例</button>
+    <label for="ctx">我的角色與處境</label>
+    <textarea id="ctx" rows="3" placeholder="例：活動企劃，下週要向主管提案"></textarea>
+    <label for="extra">自訂遮罩詞（選填，用逗號分隔）</label>
+    <input id="extra" type="text" placeholder="可填詞語，或類別：人名、專案名稱、業主、預算金額">
+    <label class="check"><input id="mask" type="checkbox" checked> 送出前自動遮罩敏感資訊</label>
+    <p id="privacy" class="hint"></p>
+    <button type="button" class="primary" id="b1">讀出言外之意</button>
+  </div>
+  <div class="card out" id="o1"><p class="empty">結果會顯示在這裡：明說的事、言外之意、問題定義卡。</p></div>
+</section>
+
+<section role="tabpanel" id="p2" aria-labelledby="t2" class="grid" hidden>
+  <div class="card">
+    <label for="facts">本人提供的事實（AI 只能用這些數字與名稱）</label>
+    <textarea id="facts" rows="10" placeholder="例：去年辦過 2 場活動；志工 12 人……"></textarea>
+    <label for="n">內容頁數（不含封面、結尾）：<output id="nv">6</output></label>
+    <input id="n" type="range" min="4" max="15" value="6">
+    <button type="button" class="primary" id="b2">生成提案</button>
+  </div>
+  <div class="card out" id="o2"><p class="empty">先完成 ① 洞察，再生成提案。</p></div>
+</section>
+
+<section role="tabpanel" id="p3" aria-labelledby="t3" class="grid" hidden>
+  <div class="card">
+    <label for="ref">既有識別／參考（企業色、個人風格）</label>
+    <textarea id="ref" rows="3" placeholder="例：藍、黃、白"></textarea>
+    <label for="vibe">想要的調性</label>
+    <textarea id="vibe" rows="2" placeholder="例：有個性，但同時可靠可信"></textarea>
+    <label for="logo">上傳 Logo（選填；請用你有權使用的 Logo）</label>
+    <input id="logo" type="file" accept="image/png,image/jpeg,image/webp">
+    <img id="logoprev" alt="已上傳的 Logo" hidden>
+    <button type="button" class="link" id="logoclear" hidden>移除 Logo</button>
+    <button type="button" class="primary" id="b3">產生風格卡</button>
+    <button type="button" class="primary" id="b3i">依風格卡生成 3 張圖</button>
+  </div>
+  <div class="card out"><div id="o3"><p class="empty">先完成 ② 提案，再產生風格卡。</p></div><div id="gal"></div></div>
+</section>
+
+<section role="tabpanel" id="p4" aria-labelledby="t4" class="grid" hidden>
+  <div class="card">
+    <label for="title">簡報標題（空白則用一句話主張）</label>
+    <input id="title" type="text">
+    <label for="meta">署名／場合</label>
+    <input id="meta" type="text" placeholder="例：企劃提案會議">
+    <button type="button" class="primary" id="b4">下載 PPTX</button>
+  </div>
+  <div class="card out" id="o4"><p class="empty">完成 ② 提案後就能輸出；有做 ③ 識別的話，會套用色票與圖片。講稿放在備忘稿。</p></div>
+</section>
+
+<footer>AI 的推論可能有誤，請自行確認。事實只由本人提供，缺的會標「待本人填」。重新整理頁面會清空內容。</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js" integrity="sha384-qb0Xhi7LLYpvW1HCK6oMrmDLSY9sy7vwm6ZlV6KjtrlL9yg30+YN4neTwnmX+Kp8" crossorigin="anonymous" defer></script>
+<script src="privacy.js" defer></script>
+<script src="deck.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
